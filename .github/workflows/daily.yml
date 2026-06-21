@@ -1,0 +1,14 @@
+name: Daily Hotel Radar
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Say Hello
+        run: echo "Hotel Philosophy Radar Running"
