@@ -1,14 +1,18 @@
-name: Daily Hotel Radar
+name: 每日酒店雷达
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 0 * * *'
 
 jobs:
-  hello:
+  hotel-radar:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Say Hello
-        run: echo "Hotel Philosophy Radar Running"
+      - name: 输出选题
+        run: |
+          echo "今日酒店哲学选题"
+          echo "1. 为什么越来越多的人住酒店不是为了旅行？"
+          echo "2. 一个人住酒店会上瘾吗？"
+          echo "3. 成年人的安全感为什么越来越贵？"
+          echo "4. 为什么五星酒店越来越安静？"
+          echo "5. 酒店正在成为第三空间吗？"
