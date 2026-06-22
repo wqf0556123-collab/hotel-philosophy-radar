@@ -1,18 +1,28 @@
-name: 每日酒店雷达
+name: 每日酒店哲学雷达·终极版
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: # 允许你手动点击运行
 
 jobs:
   hotel-radar:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 输出选题
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: 安装依赖
         run: |
-          echo "今日酒店哲学选题"
-          echo "1. 为什么越来越多的人住酒店不是为了旅行？"
-          echo "2. 一个人住酒店会上瘾吗？"
-          echo "3. 成年人的安全感为什么越来越贵？"
-          echo "4. 为什么五星酒店越来越安静？"
-          echo "5. 酒店正在成为第三空间吗？"
+          pip install openai requests
+
+      - name: 运行雷达抓取并生成日报
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+        run: |
+          python radar.py
